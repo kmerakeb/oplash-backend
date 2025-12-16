@@ -1,0 +1,107 @@
+[
+  {
+    "model": "quiz_core.question",
+    "pk": 1,
+    "fields": {
+      "text": "What is the main goal of supervised learning?",
+      "type": "MC",
+      "explanation": "Supervised learning uses labeled data to predict output.",
+      "category": 1,
+      "subcategory": 1,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 1,
+    "fields": {
+      "question": 1,
+      "text": "To learn a function that maps input to output",
+      "is_correct": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 2,
+    "fields": {
+      "question": 1,
+      "text": "To reduce dimensionality",
+      "is_correct": false,
+      "order": 2
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 3,
+    "fields": {
+      "question": 1,
+      "text": "To find clusters",
+      "is_correct": false,
+      "order": 3
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 4,
+    "fields": {
+      "question": 1,
+      "text": "To generate data",
+      "is_correct": false,
+      "order": 4
+    }
+  },
+
+  {
+    "model": "quiz_core.question",
+    "pk": 20,
+    "fields": {
+      "text": "What does L1 regularization promote in a model?",
+      "type": "MC",
+      "explanation": "L1 regularization encourages sparsity in the weight vector.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 81,
+    "fields": {
+      "question": 20,
+      "text": "Sparsity in weights",
+      "is_correct": true,
+      "order": 1
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 82,
+    "fields": {
+      "question": 20,
+      "text": "Large coefficients",
+      "is_correct": false,
+      "order": 2
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 83,
+    "fields": {
+      "question": 20,
+      "text": "Dense layers",
+      "is_correct": false,
+      "order": 3
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 84,
+    "fields": {
+      "question": 20,
+      "text": "Smooth gradients",
+      "is_correct": false,
+      "order": 4
+    }
+  }
+]

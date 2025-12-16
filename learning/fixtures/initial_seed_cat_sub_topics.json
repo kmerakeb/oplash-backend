@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Beginner",
+    "subcategories": [
+      {
+        "name": "Greetings & Introductions",
+        "order": 1,
+        "topics": [
+          { "name": "Saying Hello", "description": "Learn how to greet others in different ways." },
+          { "name": "Introducing Yourself", "description": "Say your name and ask someone theirs." },
+          { "name": "Asking 'How Are You?'", "description": "Common ways to ask about someone's well-being." },
+          { "name": "Saying Goodbye", "description": "Farewell expressions for different situations." },
+          { "name": "Polite Phrases", "description": "Please, thank you, excuse me, and more." }
+        ]
+      },
+      {
+        "name": "Numbers & Time",
+        "order": 2,
+        "topics": [
+          { "name": "Numbers 1–20", "description": "Learn basic numbers used in counting." },
+          { "name": "Telling Time", "description": "Hours, minutes, and time-related expressions." },
+          { "name": "Days of the Week", "description": "Names of the days and how to use them." },
+          { "name": "Months & Seasons", "description": "Learn months of the year and seasons." },
+          { "name": "Talking About Age", "description": "How to ask and say how old you are." }
+        ]
+      },
+      {
+        "name": "Family & People",
+        "order": 3,
+        "topics": [
+          { "name": "Family Members", "description": "Vocabulary for parents, siblings, and more." },
+          { "name": "Talking About Your Family", "description": "Describe your family and relationships." },
+          { "name": "Describing People", "description": "Physical appearance and character traits." }
+        ]
+      },
+      {
+        "name": "Colors, Shapes & Objects",
+        "order": 4,
+        "topics": [
+          { "name": "Basic Colors", "description": "Names of common colors." },
+          { "name": "Shapes", "description": "Circle, square, triangle, and more." },
+          { "name": "Everyday Objects", "description": "Common items in homes and schools." }
+        ]
+      },
+      {
+        "name": "Food & Drink",
+        "order": 5,
+        "topics": [
+          { "name": "Common Foods", "description": "Names of foods and ingredients." },
+          { "name": "Fruits and Vegetables", "description": "Learn names of common fruits and vegetables." },
+          { "name": "Meals of the Day", "description": "Breakfast, lunch, dinner, and snacks." },
+          { "name": "Likes & Dislikes", "description": "Talking about what you like and don’t like." }
+        ]
+      },
+      {
+        "name": "Places & Directions",
+        "order": 6,
+        "topics": [
+          { "name": "Places Around Town", "description": "School, market, mosque, and more." },
+          { "name": "Giving Directions", "description": "How to ask for and give directions." },
+          { "name": "Location Words", "description": "Left, right, near, far, behind, etc." }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Intermediate",
+    "subcategories": [
+      {
+        "name": "Daily Life & Routine",
+        "order": 1,
+        "topics": [
+          { "name": "Morning Routine", "description": "Talk about daily habits and routines." },
+          { "name": "Evening Activities", "description": "Dinner, family time, and bedtime." },
+          { "name": "Household Chores", "description": "Cleaning, cooking, helping at home." }
+        ]
+      },
+      {
+        "name": "Weather & Nature",
+        "order": 2,
+        "topics": [
+          { "name": "Talking About the Weather", "description": "Rain, sun, cold, hot, windy, etc." },
+          { "name": "Seasons and Climate", "description": "Spring, summer, autumn, winter." },
+          { "name": "Natural Landscapes", "description": "Mountains, rivers, forests, and deserts." }
+        ]
+      },
+      {
+        "name": "Shopping & Money",
+        "order": 3,
+        "topics": [
+          { "name": "Buying Things", "description": "Useful words for shopping situations." },
+          { "name": "Prices and Currency", "description": "How to ask and talk about cost." },
+          { "name": "At the Market", "description": "Common marketplace phrases." }
+        ]
+      },
+      {
+        "name": "Health & Body",
+        "order": 4,
+        "topics": [
+          { "name": "Parts of the Body", "description": "Basic anatomy vocabulary." },
+          { "name": "Feeling Sick", "description": "Describing symptoms and illness." },
+          { "name": "Going to the Doctor", "description": "Common health-related phrases." }
+        ]
+      },
+      {
+        "name": "Hobbies & Free Time",
+        "order": 5,
+        "topics": [
+          { "name": "Sports & Games", "description": "Popular hobbies and pastimes." },
+          { "name": "Music & Dance", "description": "Traditional and modern interests." },
+          { "name": "What Do You Like to Do?", "description": "Talk about hobbies and interests." }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Advanced",
+    "subcategories": [
+      {
+        "name": "Culture & Traditions",
+        "order": 1,
+        "topics": [
+          { "name": "Traditional Clothing", "description": "Names and significance of garments." },
+          { "name": "Festivals & Holidays", "description": "Major celebrations and their meaning." },
+          { "name": "Cultural Etiquette", "description": "How to behave in social contexts." }
+        ]
+      },
+      {
+        "name": "Storytelling & Folklore",
+        "order": 2,
+        "topics": [
+          { "name": "Famous Stories", "description": "Tales passed down through generations." },
+          { "name": "Using Past Tense", "description": "Narrating events and stories." },
+          { "name": "Proverbs & Sayings", "description": "Common wisdom and idioms." }
+        ]
+      },
+      {
+        "name": "Grammar & Sentence Structure",
+        "order": 3,
+        "topics": [
+          { "name": "Verb Tenses", "description": "Past, present, and future conjugation." },
+          { "name": "Sentence Building", "description": "Learn how to form complex sentences." },
+          { "name": "Pronouns & Particles", "description": "Advanced grammar and usage." }
+        ]
+      },
+      {
+        "name": "Work & Education",
+        "order": 4,
+        "topics": [
+          { "name": "Talking About Jobs", "description": "Describing professions and responsibilities." },
+          { "name": "In the Classroom", "description": "Words and phrases related to learning." },
+          { "name": "Formal vs Informal", "description": "Appropriate speech for different settings." }
+        ]
+      },
+      {
+        "name": "Expressing Opinions",
+        "order": 5,
+        "topics": [
+          { "name": "Agreeing and Disagreeing", "description": "How to express your opinion politely." },
+          { "name": "Debates & Discussions", "description": "Practice forming and defending ideas." },
+          { "name": "Abstract Ideas", "description": "Talking about feelings, hopes, and beliefs." }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cultural Focus",
+    "subcategories": [
+      {
+        "name": "Berber Identity & Heritage",
+        "order": 1,
+        "topics": [
+          { "name": "What is Tamazight?", "description": "Learn about the language and its importance." },
+          { "name": "The Tifinagh Script", "description": "Origins, usage, and writing system." },
+          { "name": "Berber Regions", "description": "Where Tamazight is spoken today." }
+        ]
+      },
+      {
+        "name": "Art & Music",
+        "order": 2,
+        "topics": [
+          { "name": "Traditional Instruments", "description": "Names and cultural significance." },
+          { "name": "Patterns & Symbols", "description": "Berber art and meanings behind it." },
+          { "name": "Famous Artists", "description": "Notable musicians and storytellers." }
+        ]
+      },
+      {
+  "name": "Historical Figures",
+  "order": 3,
+  "topics": [
+    {
+      "name": "Queen Tin Hinan",
+      "description": "The legendary ancestor of the Tuareg people and a symbol of Berber heritage."
+    },
+    {
+      "name": "Other Berber Leaders",
+      "description": "Important figures in Berber history who shaped the culture and politics of the region."
+    },
+    {
+      "name": "Berber Resistance Heroes",
+      "description": "Stories of leaders who resisted foreign invasions and preserved Berber identity."
+    },
+    {
+      "name": "Famous Berber Poets",
+      "description": "Notable poets and their contributions to Berber oral and written traditions."
+    }
+]
+}
+  ]
+}
+]

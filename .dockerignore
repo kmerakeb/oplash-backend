@@ -1,0 +1,41 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Git
+.git
+.gitignore
+
+# Node modules / frontend build
+node_modules/
+dist/
+build/
+
+# Media & static files
+media/
+staticfiles/
+
+# Local environment files
+.env
+
+# Docker, IDE, OS
+Dockerfile
+docker-compose*.yml
+*.swp
+*.swo
+*.DS_Store
+
+# AI models
+learning/asr/**/model*.safetensors
+learning/tts/models/coqui-vits/*.pth
+learning/tts/models/coqui-vits/*.json
+*.safetensors
+*.ckpt
+*.pth
+
+# Other heavy or unnecessary files
+backups/
+*.zip
+*.pem
+

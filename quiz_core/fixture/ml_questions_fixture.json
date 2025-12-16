@@ -1,0 +1,403 @@
+[
+  {
+    "model": "quiz_core.question",
+    "pk": 21,
+    "fields": {
+      "text": "Which of the following optimization algorithms adapts the learning rate based on a moving average of the gradient and squared gradient?",
+      "type": "MC",
+      "explanation": "Adam combines ideas from Momentum and RMSProp and adapts learning rates for different parameters.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 85,
+    "fields": { "question": 21, "text": "Adam", "is_correct": true, "order": 1 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 86,
+    "fields": { "question": 21, "text": "SGD", "is_correct": false, "order": 2 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 87,
+    "fields": { "question": 21, "text": "Adagrad", "is_correct": false, "order": 3 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 88,
+    "fields": { "question": 21, "text": "Nesterov", "is_correct": false, "order": 4 }
+  },
+
+  {
+    "model": "quiz_core.question",
+    "pk": 22,
+    "fields": {
+      "text": "What problem does dropout aim to solve in neural networks?",
+      "type": "MC",
+      "explanation": "Dropout helps reduce overfitting by randomly deactivating neurons during training.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 89,
+    "fields": { "question": 22, "text": "Overfitting", "is_correct": true, "order": 1 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 90,
+    "fields": { "question": 22, "text": "Underfitting", "is_correct": false, "order": 2 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 91,
+    "fields": { "question": 22, "text": "Vanishing gradient", "is_correct": false, "order": 3 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 92,
+    "fields": { "question": 22, "text": "Exploding gradient", "is_correct": false, "order": 4 }
+  },
+
+  {
+    "model": "quiz_core.question",
+    "pk": 23,
+    "fields": {
+      "text": "Which evaluation metric is best suited for imbalanced classification problems?",
+      "type": "MC",
+      "explanation": "F1-score balances precision and recall, making it ideal for imbalanced classes.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 93,
+    "fields": { "question": 23, "text": "F1-score", "is_correct": true, "order": 1 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 94,
+    "fields": { "question": 23, "text": "Accuracy", "is_correct": false, "order": 2 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 95,
+    "fields": { "question": 23, "text": "R-squared", "is_correct": false, "order": 3 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 96,
+    "fields": { "question": 23, "text": "Mean Absolute Error", "is_correct": false, "order": 4 }
+  },
+
+  {
+    "model": "quiz_core.question",
+    "pk": 24,
+    "fields": {
+      "text": "In a decision tree, what is the purpose of pruning?",
+      "type": "MC",
+      "explanation": "Pruning reduces overfitting by limiting the depth and complexity of a decision tree.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 97,
+    "fields": { "question": 24, "text": "To reduce overfitting", "is_correct": true, "order": 1 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 98,
+    "fields": { "question": 24, "text": "To improve training speed", "is_correct": false, "order": 2 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 99,
+    "fields": { "question": 24, "text": "To add more branches", "is_correct": false, "order": 3 }
+  },
+  {
+    "model": "quiz_core.choice",
+    "pk": 100,
+    "fields": { "question": 24, "text": "To increase model variance", "is_correct": false, "order": 4 }
+  },
+  {
+    "model": "quiz_core.question",
+    "pk": 25,
+    "fields": {
+      "text": "Which kernel function is commonly used in SVMs for handling non-linear classification problems?",
+      "type": "MC",
+      "explanation": "The RBF kernel maps data into a higher-dimensional space to handle non-linearity.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 101, "fields": { "question": 25, "text": "RBF", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 102, "fields": { "question": 25, "text": "Linear", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 103, "fields": { "question": 25, "text": "Polynomial", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 104, "fields": { "question": 25, "text": "Sigmoid", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 26,
+    "fields": {
+      "text": "What does L1 regularization do to model weights?",
+      "type": "MC",
+      "explanation": "L1 regularization encourages sparsity by shrinking some weights to zero.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 105, "fields": { "question": 26, "text": "Sparsifies the model", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 106, "fields": { "question": 26, "text": "Reduces variance", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 107, "fields": { "question": 26, "text": "Increases bias", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 108, "fields": { "question": 26, "text": "Normalizes input", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 27,
+    "fields": {
+      "text": "Which technique is used to reduce the dimensionality of large datasets while preserving most variance?",
+      "type": "MC",
+      "explanation": "PCA projects data into a lower-dimensional space retaining variance.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 109, "fields": { "question": 27, "text": "PCA", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 110, "fields": { "question": 27, "text": "K-means", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 111, "fields": { "question": 27, "text": "DBSCAN", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 112, "fields": { "question": 27, "text": "Logistic Regression", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 28,
+    "fields": {
+      "text": "In ensemble methods, what does bagging help to reduce?",
+      "type": "MC",
+      "explanation": "Bagging reduces variance by averaging predictions over multiple models.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 113, "fields": { "question": 28, "text": "Variance", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 114, "fields": { "question": 28, "text": "Bias", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 115, "fields": { "question": 28, "text": "Overfitting", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 116, "fields": { "question": 28, "text": "Learning rate", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 29,
+    "fields": {
+      "text": "Which algorithm is most suitable for anomaly detection in high-dimensional data?",
+      "type": "MC",
+      "explanation": "Isolation Forest is designed for efficient anomaly detection in high-dimensional data.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 117, "fields": { "question": 29, "text": "Isolation Forest", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 118, "fields": { "question": 29, "text": "KNN", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 119, "fields": { "question": 29, "text": "Linear Regression", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 120, "fields": { "question": 29, "text": "Naive Bayes", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 30,
+    "fields": {
+      "text": "What is the vanishing gradient problem in deep networks?",
+      "type": "MC",
+      "explanation": "The vanishing gradient occurs when gradients become too small during backpropagation, hindering training.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 121, "fields": { "question": 30, "text": "Gradients become too small", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 122, "fields": { "question": 30, "text": "Gradients grow too fast", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 123, "fields": { "question": 30, "text": "Learning rate becomes 0", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 124, "fields": { "question": 30, "text": "Training stops early", "is_correct": false, "order": 4 }},
+  {
+    "model": "quiz_core.question",
+    "pk": 31,
+    "fields": {
+      "text": "Which optimizer helps overcome the vanishing gradient problem by using momentum and adaptive learning rates?",
+      "type": "MC",
+      "explanation": "Adam combines the benefits of AdaGrad and RMSprop and is effective at overcoming vanishing gradients.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 125, "fields": { "question": 31, "text": "Adam", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 126, "fields": { "question": 31, "text": "SGD", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 127, "fields": { "question": 31, "text": "Adagrad", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 128, "fields": { "question": 31, "text": "RMSprop", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 32,
+    "fields": {
+      "text": "Which of the following best describes the purpose of dropout in neural networks?",
+      "type": "MC",
+      "explanation": "Dropout prevents overfitting by randomly deactivating neurons during training.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 129, "fields": { "question": 32, "text": "Prevent overfitting", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 130, "fields": { "question": 32, "text": "Improve accuracy", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 131, "fields": { "question": 32, "text": "Speed up training", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 132, "fields": { "question": 32, "text": "Increase depth", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 33,
+    "fields": {
+      "text": "Which condition indicates overfitting in a machine learning model?",
+      "type": "MC",
+      "explanation": "Overfitting occurs when a model performs well on training data but poorly on validation data.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 133, "fields": { "question": 33, "text": "High training accuracy, low validation accuracy", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 134, "fields": { "question": 33, "text": "Low training and validation accuracy", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 135, "fields": { "question": 33, "text": "High validation accuracy", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 136, "fields": { "question": 33, "text": "Equal training and validation loss", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 34,
+    "fields": {
+      "text": "Which architecture is typically used for sequence-to-sequence tasks like translation?",
+      "type": "MC",
+      "explanation": "Seq2Seq models using encoder-decoder architectures are designed for tasks such as translation.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 137, "fields": { "question": 34, "text": "Encoder-Decoder", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 138, "fields": { "question": 34, "text": "Autoencoder", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 139, "fields": { "question": 34, "text": "GAN", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 140, "fields": { "question": 34, "text": "CNN", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 35,
+    "fields": {
+      "text": "Which evaluation metric is most appropriate for imbalanced binary classification?",
+      "type": "MC",
+      "explanation": "F1-score balances precision and recall, making it suitable for imbalanced data.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 141, "fields": { "question": 35, "text": "F1 Score", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 142, "fields": { "question": 35, "text": "Accuracy", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 143, "fields": { "question": 35, "text": "MAE", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 144, "fields": { "question": 35, "text": "RMSE", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 36,
+    "fields": {
+      "text": "In reinforcement learning, what does the 'policy' define?",
+      "type": "MC",
+      "explanation": "A policy defines the agent's behavior by mapping states to actions.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 145, "fields": { "question": 36, "text": "Mapping from states to actions", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 146, "fields": { "question": 36, "text": "Reward structure", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 147, "fields": { "question": 36, "text": "Environment transitions", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 148, "fields": { "question": 36, "text": "Exploration function", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 37,
+    "fields": {
+      "text": "What role does a softmax function play in a neural network's output layer?",
+      "type": "MC",
+      "explanation": "Softmax converts logits into probabilities for multi-class classification tasks.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 149, "fields": { "question": 37, "text": "Converts outputs to probabilities", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 150, "fields": { "question": 37, "text": "Adds regularization", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 151, "fields": { "question": 37, "text": "Normalizes weights", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 152, "fields": { "question": 37, "text": "Increases model depth", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 38,
+    "fields": {
+      "text": "Which of these techniques helps address the curse of dimensionality?",
+      "type": "MC",
+      "explanation": "Dimensionality reduction techniques like t-SNE help mitigate issues caused by high dimensions.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 153, "fields": { "question": 38, "text": "t-SNE", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 154, "fields": { "question": 38, "text": "Bagging", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 155, "fields": { "question": 38, "text": "Boosting", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 156, "fields": { "question": 38, "text": "Early Stopping", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 39,
+    "fields": {
+      "text": "Which method helps prevent exploding gradients in deep networks?",
+      "type": "MC",
+      "explanation": "Gradient clipping prevents gradients from exceeding a threshold value.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 157, "fields": { "question": 39, "text": "Gradient clipping", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 158, "fields": { "question": 39, "text": "Dropout", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 159, "fields": { "question": 39, "text": "Batch Normalization", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 160, "fields": { "question": 39, "text": "Weight decay", "is_correct": false, "order": 4 }},
+
+  {
+    "model": "quiz_core.question",
+    "pk": 40,
+    "fields": {
+      "text": "What does the term 'batch size' refer to in training neural networks?",
+      "type": "MC",
+      "explanation": "Batch size determines how many samples are used in one forward/backward pass.",
+      "category": 1,
+      "subcategory": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  { "model": "quiz_core.choice", "pk": 161, "fields": { "question": 40, "text": "Number of samples processed in one iteration", "is_correct": true, "order": 1 }},
+  { "model": "quiz_core.choice", "pk": 162, "fields": { "question": 40, "text": "Total epochs", "is_correct": false, "order": 2 }},
+  { "model": "quiz_core.choice", "pk": 163, "fields": { "question": 40, "text": "Number of features", "is_correct": false, "order": 3 }},
+  { "model": "quiz_core.choice", "pk": 164, "fields": { "question": 40, "text": "Neurons per layer", "is_correct": false, "order": 4 }}
+]

@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.pyo
+quiz_env
+
+env.bak
+venv.bak
+# Environments
+env/
+venv/
+.env
+*.env
+quiz-env
+# Django stuff
+*.sqlite3
+db.sqlite3
+/static/
+staticfiles/
+media/
+/staticfiles/
+# Logs
+*.log
+
+*.dylib
+
+*.pth
+*.pt
+*.safetensors
+.oplash-env
+oplash-env/
+templates/
+docs/
+tests/
+.github/
+templates/
+
+notebook_generator/
+
+# Docker
+*.log
+*.pid
+*.db
+.env.docker
+# VS Code
+.vscode/
+.tests/
+
+# PyCharm
+.idea/
+oplash-env/
+tmp/
+theme/  
+user_projects/
+
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node (if any frontend)
+node_modules/
+.DS_STORE
+
+
+# Migrations (optional)
+**/migrations/*.pyc
+**/migrations/__pycache__/

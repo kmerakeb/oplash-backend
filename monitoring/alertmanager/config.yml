@@ -1,0 +1,75 @@
+# monitoring/alertmanager/config.yml - Dev-safe Alertmanager Configuration
+# ================================================================
+# Simplified alert routing for development/testing
+
+global:
+  # No SMTP needed for dev
+  resolve_timeout: 5m
+
+route:
+  group_by: ['alertname', 'severity', 'category']
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 4h
+  receiver: 'default-receiver'
+
+  routes:
+    - match:
+        severity: critical
+      receiver: 'critical-receiver'
+      continue: true
+      group_wait: 0s
+      group_interval: 1m
+      repeat_interval: 30m
+    
+    - match:
+        severity: warning
+      receiver: 'warning-receiver'
+    
+    - match:
+        severity: info
+      receiver: 'info-receiver'
+
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'instance']
+  
+  - source_match:
+      severity: 'warning'
+    target_match:
+      severity: 'info'
+    equal: ['alertname', 'instance']
+
+receivers:
+  # Default receiver prints to logs (dev)
+  - name: 'default-receiver'
+    webhook_configs:
+      - url: 'http://localhost:5001/alerts'
+        send_resolved: true
+
+  # Critical alerts
+  - name: 'critical-receiver'
+    webhook_configs:
+      - url: 'http://localhost:5001/alerts'
+        send_resolved: true
+
+  # Warning alerts
+  - name: 'warning-receiver'
+    webhook_configs:
+      - url: 'http://localhost:5001/alerts'
+        send_resolved: true
+
+  # Info alerts
+  - name: 'info-receiver'
+    webhook_configs:
+      - url: 'http://localhost:5001/alerts'
+        send_resolved: true
+
+# Optional: add more webhook receivers for dev testing
+# - name: 'test-webhook'
+#   webhook_configs:
+#     - url: 'http://localhost:5001/alerts'
+#       send_resolved: true

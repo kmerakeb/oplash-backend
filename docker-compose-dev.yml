@@ -1,0 +1,221 @@
+# docker-compose-dev.yml
+# ======================
+# Development Docker Compose configuration
+# Features: Hot-reload, debug mode, exposed ports, mounted source code
+#
+# Usage: docker-compose -f docker-compose-dev.yml up
+#
+# Author: Quiz App Team
+# Version: 2.0.0
+
+
+services:
+  # ============ Django Application (Development) ============
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile-dev
+      args:
+        PYTHON_VERSION: 3.11
+    image: quiz-app-dev:latest
+    container_name: quiz_app_web_dev
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app  # Mount source code for hot-reload
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+      - logs_volume:/app/logs
+      - chroma_db:/app/chroma_db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=quiz_app.settings
+      - DEBUG=True
+      - PYTHONUNBUFFERED=1
+      - OLLAMA_HOST=http://ollama:11434
+      - CHROMA_HOST=chroma
+      - CHROMA_PORT=8000
+      - DJANGO_SUPERUSER_USERNAME=${DJANGO_SUPERUSER_USERNAME:-admin}
+      - DJANGO_SUPERUSER_EMAIL=${DJANGO_SUPERUSER_EMAIL:-admin@localhost}
+      - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD:-admin}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ Celery Worker (Development) ============
+  celery_worker:
+    image: quiz-app-dev:latest
+    container_name: quiz_app_celery_worker_dev
+    command: celery -A quiz_app worker -l debug -c 2
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+      - logs_volume:/app/logs
+      - chroma_db:/app/chroma_db
+    env_file:
+      - .env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=quiz_app.settings
+      - DEBUG=True
+      - PYTHONUNBUFFERED=1
+      - OLLAMA_HOST=http://ollama:11434
+    depends_on:
+      - redis
+      - db
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ Celery Beat (Development) ============
+  celery_beat:
+    image: quiz-app-dev:latest
+    container_name: quiz_app_celery_beat_dev
+    command: celery -A quiz_app beat -l debug --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    volumes:
+      - .:/app
+      - logs_volume:/app/logs
+    env_file:
+      - .env.dev
+    environment:
+      - DJANGO_SETTINGS_MODULE=quiz_app.settings
+      - DEBUG=True
+    depends_on:
+      - redis
+      - db
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ PostgreSQL Database (Development) ============
+  db:
+    image: postgres:16-alpine
+    container_name: quiz_app_db_dev
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=quiz_app_dev
+      - POSTGRES_USER=quiz_user_dev
+      - POSTGRES_PASSWORD=devpassword123
+      - POSTGRES_INITDB_ARGS=--encoding=UTF8
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quiz_user_dev -d quiz_app_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ Redis (Development) ============
+  redis:
+    image: redis:7-alpine
+    container_name: quiz_app_redis_dev
+    command: redis-server --appendonly no --maxmemory 512mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ ChromaDB (Development) ============
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: quiz_app_chroma_dev
+    volumes:
+      - chroma_data_dev:/chroma/chroma
+    ports:
+      - "8001:8000"
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ Ollama (Development) ============
+  ollama:
+    image: ollama/ollama:latest
+    container_name: quiz_app_ollama_dev
+    volumes:
+      - ollama_data_dev:/root/.ollama
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_ORIGINS=*
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ MailHog (Email Testing) ============
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: quiz_app_mailhog
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # Web UI
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ pgAdmin (Database Management) ============
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: quiz_app_pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@localhost
+      - PGADMIN_DEFAULT_PASSWORD=admin
+      - PGADMIN_CONFIG_SERVER_MODE=False
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - backend
+
+  # ============ Redis Commander (Redis Management) ============
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: quiz_app_redis_commander
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - backend
+
+volumes:
+  postgres_data_dev:
+  chroma_data_dev:
+  chroma_db:
+  ollama_data_dev:
+  static_volume:
+  media_volume:
+  logs_volume:
+  pgadmin_data:
+
+networks:
+  backend:
+    driver: bridge

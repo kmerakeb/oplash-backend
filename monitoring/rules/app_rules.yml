@@ -1,0 +1,208 @@
+# ============================================================
+# monitoring/rules/app_rules.yml - APPLICATION RULES
+# ============================================================
+groups:
+  - name: application
+    interval: 30s
+    rules:
+      # ==================== Django Application ====================
+      
+      - alert: HighErrorRate
+        expr: rate(django_http_requests_total{status=~"5.."}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          service: django
+        annotations:
+          summary: "High error rate detected"
+          description: "{{ $labels.instance }} has error rate of {{ $value }} errors/sec"
+      
+      - alert: SlowResponseTime
+        expr: histogram_quantile(0.95, rate(django_http_request_duration_seconds_bucket[5m])) > 2
+        for: 10m
+        labels:
+          severity: warning
+          service: django
+        annotations:
+          summary: "Slow response time"
+          description: "95th percentile response time is {{ $value }}s"
+      
+      - alert: HighMemoryUsage
+        expr: (container_memory_usage_bytes{name="lms_web"} / container_spec_memory_limit_bytes{name="lms_web"}) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+          service: django
+        annotations:
+          summary: "High memory usage"
+          description: "Container memory usage is {{ $value | humanizePercentage }}"
+      
+      - alert: HighCPUUsage
+        expr: rate(container_cpu_usage_seconds_total{name="lms_web"}[5m]) > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          service: django
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value | humanizePercentage }}"
+      
+      # ==================== Database ====================
+      
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: database
+        annotations:
+          summary: "PostgreSQL is down"
+          description: "PostgreSQL instance {{ $labels.instance }} is down"
+      
+      - alert: HighDatabaseConnections
+        expr: (pg_stat_database_numbackends / pg_settings_max_connections) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "High database connections"
+          description: "Database connections at {{ $value | humanizePercentage }}"
+      
+      - alert: SlowDatabaseQueries
+        expr: rate(pg_stat_statements_mean_exec_time[5m]) > 1000
+        for: 10m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "Slow database queries"
+          description: "Average query time is {{ $value }}ms"
+      
+      - alert: DatabaseDiskUsage
+        expr: (pg_database_size_bytes / (1024^3)) > 80
+        for: 5m
+        labels:
+          severity: warning
+          service: database
+        annotations:
+          summary: "High database disk usage"
+          description: "Database size is {{ $value }}GB"
+      
+      # ==================== Redis ====================
+      
+      - alert: RedisDown
+        expr: redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: redis
+        annotations:
+          summary: "Redis is down"
+          description: "Redis instance {{ $labels.instance }} is down"
+      
+      - alert: RedisHighMemory
+        expr: (redis_memory_used_bytes / redis_memory_max_bytes) > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          service: redis
+        annotations:
+          summary: "Redis high memory usage"
+          description: "Redis memory usage at {{ $value | humanizePercentage }}"
+      
+      - alert: RedisRejectedConnections
+        expr: rate(redis_rejected_connections_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          service: redis
+        annotations:
+          summary: "Redis rejecting connections"
+          description: "Redis is rejecting connections: {{ $value }}/sec"
+      
+      # ==================== Celery ====================
+      
+      - alert: CeleryWorkerDown
+        expr: celery_worker_up == 0
+        for: 2m
+        labels:
+          severity: critical
+          service: celery
+        annotations:
+          summary: "Celery worker is down"
+          description: "Celery worker {{ $labels.instance }} is down"
+      
+      - alert: CeleryHighQueueLength
+        expr: celery_queue_length > 1000
+        for: 10m
+        labels:
+          severity: warning
+          service: celery
+        annotations:
+          summary: "High Celery queue length"
+          description: "Celery queue has {{ $value }} pending tasks"
+      
+      - alert: CeleryTaskFailures
+        expr: rate(celery_task_failed_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: celery
+        annotations:
+          summary: "High Celery task failure rate"
+          description: "Task failure rate: {{ $value }}/sec"
+      
+      # ==================== Nginx ====================
+      
+      - alert: NginxDown
+        expr: nginx_up == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: nginx
+        annotations:
+          summary: "Nginx is down"
+          description: "Nginx {{ $labels.instance }} is down"
+      
+      - alert: NginxHighErrorRate
+        expr: rate(nginx_http_requests_total{status=~"5.."}[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          service: nginx
+        annotations:
+          summary: "High Nginx 5xx error rate"
+          description: "5xx error rate: {{ $value }}/sec"
+      
+      # ==================== System ====================
+      
+      - alert: InstanceDown
+        expr: up == 0
+        for: 3m
+        labels:
+          severity: critical
+          service: infrastructure
+        annotations:
+          summary: "Instance down"
+          description: "{{ $labels.instance }} of job {{ $labels.job }} is down"
+      
+      - alert: HighDiskUsage
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+          service: infrastructure
+        annotations:
+          summary: "Disk space low"
+          description: "Disk usage on {{ $labels.instance }} is {{ $value | humanizePercentage }}"
+      
+      - alert: HighSystemLoad
+        expr: node_load15 > (count(node_cpu_seconds_total{mode="idle"}) without (cpu, mode)) * 1.5
+        for: 10m
+        labels:
+          severity: warning
+          service: infrastructure
+        annotations:
+          summary: "High system load"
+          description: "System load is {{ $value }}"

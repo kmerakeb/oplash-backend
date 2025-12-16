@@ -1,0 +1,287 @@
+{
+  "Saying Hello": [
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵣⵓⵍ",
+      "ipa_pronunciation": "azul",
+      "english_translation": "Hello",
+      "hint": "Standard Berber greeting"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵏⵙⴰⵎⴰⵏ",
+      "ipa_pronunciation": "ansaman",
+      "english_translation": "Good morning"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵙⵉⴼⴰⵏ",
+      "ipa_pronunciation": "asifan",
+      "english_translation": "Good evening"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⵣⵓⵍ",
+      "ipa_pronunciation": "azul",
+      "english_translation": "Hello",
+      "image": "greeting.png"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⵣⵓⵍ! ⴱ: ⴰⵣⵓⵍ, ⴰⵣⵓⵍ!",
+      "ipa_pronunciation": "A: Azul! B: Azul, Azul!",
+      "english_translation": "A: Hello! B: Hello, hello!"
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⴰⵣⵓⵍ",
+      "english_translation": "Hello"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⵣⵓⵍ",
+      "ipa_pronunciation": "azul",
+      "english_translation": "Hello",
+      "audio_file": "azul.wav"
+    },
+    {
+      "content_type": "recording",
+      "tifinagh_text": "ⴰⵣⵓⵍ",
+      "english_translation": "Hello"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵣⵓⵍ ⵎⵉⵣⵉⵖ",
+      "ipa_pronunciation": "azul mizigh",
+      "english_translation": "Hello everyone"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⵏⵙⴰⵎⴰⵏ",
+      "ipa_pronunciation": "ansaman",
+      "english_translation": "Good morning",
+      "image": "morning.png"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⵏⵙⴰⵎⴰⵏ! ⴱ: ⴰⵏⵙⴰⵎⴰⵏ ⵎⵉⵣⵉⵖ!",
+      "ipa_pronunciation": "A: ansaman! B: ansaman mizigh!",
+      "english_translation": "A: Good morning! B: Good morning everyone!"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵣⴳⴳⵓ",
+      "ipa_pronunciation": "azggu",
+      "english_translation": "Hi"
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⴰⵏⵙⴰⵎⴰⵏ",
+      "english_translation": "Good morning"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⵣⴳⴳⵓ",
+      "audio_file": "azggu.wav",
+      "english_translation": "Hi"
+    },
+    {
+      "content_type": "recording",
+      "tifinagh_text": "ⴰⵣⴳⴳⵓ",
+      "english_translation": "Hi"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⴷⵔⴰⵙ ⵏⴰⵡⴰⵍ",
+      "ipa_pronunciation": "adras nawāl",
+      "english_translation": "Welcome"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⴷⵔⴰⵙ",
+      "english_translation": "Welcome",
+      "image": "welcome.png"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⴷⵔⴰⵙ! ⴱ: ⵡⴰⵏ ⵉⵙ ⴰⴷⵔⴰⵙ.",
+      "english_translation": "A: Welcome! B: Yes, he is welcome."
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⴰⴷⵔⴰⵙ",
+      "english_translation": "Welcome"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⴷⵔⴰⵙ",
+      "audio_file": "adras.wav",
+      "english_translation": "Welcome"
+    }
+  ],
+
+  "Numbers 1–20": [
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵢⵢⵓⵔ",
+      "ipa_pronunciation": "ayyur",
+      "english_translation": "One"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵙⵙⵓ",
+      "ipa_pronunciation": "assu",
+      "english_translation": "Two"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵔⴰⵢ",
+      "ipa_pronunciation": "aray",
+      "english_translation": "Three"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⵔⴰⵢ",
+      "image": "three.png",
+      "english_translation": "Three"
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⴰⵔⴰⵢ",
+      "english_translation": "Three"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⵔⴰⵢ! ⴱ: ⵢⴰⵙ ⴰⵔⴰⵢ?",
+      "english_translation": "A: Three! B: Is that three?"
+    },
+    {
+      "content_type": "recording",
+      "tifinagh_text": "ⴰⵔⴰⵢ",
+      "english_translation": "Three"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⴳⴳⵯⴰ",
+      "english_translation": "Four"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵙⴽⴽⵓⵔ",
+      "english_translation": "Five"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵚⴹⵉ",
+      "english_translation": "Six"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⵚⴹⵉ",
+      "audio_file": "six.wav",
+      "english_translation": "Six"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵢⴰ",
+      "english_translation": "Seven"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⴽⴽⵓⴽ",
+      "english_translation": "Eight"
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⴰⴽⴽⵓⴽ",
+      "english_translation": "Eight"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⴽⴽⵓⴽ ⵉⵙ ⴽⴽⵓⴽ.",
+      "english_translation": "A: Eight is correct."
+    },
+    {
+      "content_type": "recording",
+      "tifinagh_text": "ⴰⴽⴽⵓⴽ"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵜⵉⵍⵉ",
+      "english_translation": "Nine"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⴰⵎⵎⵓⵔ",
+      "english_translation": "Ten"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⵎⵎⵓⵔ",
+      "audio_file": "ten.wav",
+      "english_translation": "Ten"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⵎⵎⵓⵔ",
+      "image": "ten.png",
+      "english_translation": "Ten"
+    }
+  ],
+
+  "Morning Routine": [
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⵉⵙⴽⵉ ⴰⵣⴳⴳⵯⴰ",
+      "english_translation": "I wake up"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⴷⴷⵉ ⴰⵍⵍⴰⵍ",
+      "english_translation": "Brushing teeth",
+      "image": "brushing.png"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⴰⴷⴷⵉ ⴰⵍⵍⴰⵍ",
+      "audio_file": "brush.wav",
+      "english_translation": "Brush my teeth"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⵉⵙⴽⵉⵢⴰ? ⴱ: ⵡⴰⵙ ⵉⵙⴽⵉⵢⴰ.",
+      "english_translation": "A: Did you wake up? B: Yes, I woke up."
+    },
+    {
+      "content_type": "recording",
+      "tifinagh_text": "ⵉⵙⴽⵉ"
+    },
+    {
+      "content_type": "input",
+      "expected_user_input": "ⵉⵙⴽⵉ",
+      "english_translation": "Wake up"
+    },
+    {
+      "content_type": "basic",
+      "tifinagh_text": "ⵉⵏⵏⵓ ⴰⴼⴰⵡⴰⵍ",
+      "english_translation": "Take a shower"
+    },
+    {
+      "content_type": "image",
+      "tifinagh_text": "ⴰⴼⴰⵡⴰⵍ",
+      "image": "shower.png",
+      "english_translation": "Shower"
+    },
+    {
+      "content_type": "typing",
+      "tifinagh_text": "ⵉⵙⴽⵉ",
+      "audio_file": "wake.wav",
+      "english_translation": "Wake up"
+    },
+    {
+      "content_type": "dialog",
+      "tifinagh_text": "ⴰ: ⴰⵎⵙⴻⵍⴽⵓⵏ. ⴱ: ⵡⴰⵙ ⵎⵙⴻⵍⴽⵓⵏ ⴰⴼⴰⵡⴰⵍ.",
+      "english_translation": "A: I get dressed. B: Yes, I dress after shower."
+    }
+  ]
+}

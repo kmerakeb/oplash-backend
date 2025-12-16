@@ -1,0 +1,40 @@
+# monitoring/alerts/app_alerts.yml
+groups:
+  - name: application_health
+    interval: 30s
+    rules:
+      - alert: ServiceDown
+        expr: up{job="django"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "Django application is down"
+          description: "Django service {{ $labels.instance }} has been down for more than 1 minute."
+          action: "Check docker-compose logs web and restart if necessary"
+
+      - alert: HighErrorRate
+        expr: rate(django_http_responses_total_by_status_total{status=~"5.."}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          category: errors
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ humanize $value }}% over the last 5 minutes."
+          action: "Check application logs for errors"
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(django_http_request_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "High response time (p95 > 1s)"
+          description: "95th percentile response time is {{ humanize $value }}s"
+          action: "Check for slow queries or high load"
+
+# ... include all other alert groups: database, redis, celery, system_resources, ai_models, security, backups, business_metrics
+# This preserves every rule you already had

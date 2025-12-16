@@ -1,0 +1,102 @@
+[
+  {
+    "model": "resources.training",
+    "pk": 1,
+    "fields": {
+      "title": "Introduction to Machine Learning",
+      "day_number": 1,
+      "content": "<h2>Welcome to Machine Learning!</h2><p>Machine learning (ML) is a subset of artificial intelligence (AI) that focuses on the development of algorithms that can learn from and make predictions or decisions based on data. This course will guide you through foundational concepts, algorithms, and real-world practices.</p><ul><li>What is ML?</li><li>Difference between AI, ML, and Deep Learning</li><li>Applications in Healthcare, Finance, and more</li></ul>",
+      "created_at": "2024-01-01T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 2,
+    "fields": {
+      "title": "Types of Machine Learning",
+      "day_number": 2,
+      "content": "<h2>Types of ML</h2><p>There are three main types of machine learning:</p><ul><li><strong>Supervised Learning</strong>: Trained on labeled data.</li><li><strong>Unsupervised Learning</strong>: Finds patterns in unlabeled data.</li><li><strong>Reinforcement Learning</strong>: Learns through rewards and penalties.</li></ul><p>Each has its own use cases and algorithm families.</p>",
+        "created_at": "2024-01-02T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 3,
+    "fields": {
+      "title": "Data Preprocessing and Cleaning",
+      "day_number": 3,
+      "content": "<h2>Clean Data = Better Models</h2><p>Before feeding data into ML models, it must be cleaned:</p><ul><li>Handle missing values</li><li>Remove duplicates</li><li>Normalize or standardize features</li><li>Remove outliers</li></ul><p>Tools like Pandas and Scikit-learn provide preprocessing modules.</p>",
+        "created_at": "2024-01-03T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 4,
+    "fields": {
+      "title": "Feature Engineering",
+      "day_number": 4,
+      "content": "<h2>Making Data More Predictive</h2><p>Feature engineering is the process of using domain knowledge to create features that make ML algorithms work better.</p><ul><li>Encoding categorical variables</li><li>Creating interaction terms</li><li>Feature selection and dimensionality reduction (e.g., PCA)</li></ul>",
+        "created_at": "2024-01-04T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 5,
+    "fields": {
+      "title": "Linear Regression",
+      "day_number": 5,
+      "content": "<h2>Getting Started with Modeling</h2><p>Linear regression is a foundational algorithm in supervised learning for predicting continuous values.</p><ul><li>Equation: y = mx + b</li><li>Use cases: predicting prices, trends</li><li>Evaluation: RMSE, MAE</li></ul>",
+        "created_at": "2024-01-05T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 6,
+    "fields": {
+      "title": "Classification Algorithms",
+      "day_number": 6,
+      "content": "<h2>Understanding Classifications</h2><p>Classification is used when the output variable is a category, such as 'spam' or 'not spam'.</p><ul><li>Logistic Regression</li><li>K-Nearest Neighbors</li><li>Support Vector Machines</li><li>Naive Bayes</li></ul><p>Metrics include Accuracy, Precision, Recall, and F1-score.</p>",
+        "created_at": "2024-01-06T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 7,
+    "fields": {
+      "title": "Model Evaluation Techniques",
+      "day_number": 7,
+      "content": "<h2>How Good is Your Model?</h2><p>It’s crucial to evaluate your model’s performance before deployment.</p><ul><li>Train-Test Split</li><li>Cross-Validation</li><li>Confusion Matrix</li><li>Precision vs Recall</li><li>ROC and AUC</li></ul>",
+        "created_at": "2024-01-07T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 8,
+    "fields": {
+      "title": "Decision Trees and Random Forests",
+      "day_number": 8,
+      "content": "<h2>Powerful Tree-Based Models</h2><p>Decision Trees split data into branches to make predictions. Random Forests are ensembles of many decision trees.</p><ul><li>Easy to interpret</li><li>Handle non-linear relationships</li><li>Prone to overfitting (trees)</li><li>Robust and accurate (forests)</li></ul>",
+        "created_at": "2024-01-08T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 9,
+    "fields": {
+      "title": "Unsupervised Learning: Clustering",
+      "day_number": 9,
+      "content": "<h2>Discovering Hidden Patterns</h2><p>Unsupervised learning finds patterns in data without labeled outputs.</p><ul><li>K-Means Clustering</li><li>Hierarchical Clustering</li><li>DBSCAN</li></ul><p>Common use: Customer segmentation, anomaly detection</p>",
+    "created_at": "2024-01-09T09:00:00Z"
+    }
+  },
+  {
+    "model": "resources.training",
+    "pk": 10,
+    "fields": {
+      "title": "Real-World Project Walkthrough",
+      "day_number": 10,
+      "content": "<h2>Capstone: ML Pipeline</h2><p>Walk through a complete ML project:</p><ol><li>Define the problem</li><li>Collect and clean data</li><li>Feature engineering</li><li>Model selection</li><li>Evaluation and tuning</li><li>Deployment basics</li></ol><p>This project ties together everything you’ve learned.</p>",
+    "created_at": "2024-01-10T09:00:00Z"
+    }
+  }
+]

@@ -1,0 +1,70 @@
+# Dockerfile-dev
+# ==============
+# Development Dockerfile for Quiz App
+# Features: Hot-reload, debugging tools, development packages
+#
+# Build: docker build -f Dockerfile-dev -t quiz-app-dev:latest .
+# Run:   docker-compose -f docker-compose-dev.yml up
+#
+# Author: Quiz App Team
+# Version: 2.0.0
+
+FROM python:3.11-slim
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    DEBUG=True \
+    DJANGO_SETTINGS_MODULE=quiz_app.settings
+
+# Install system dependencies including debugging tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    libssl-dev \
+    libffi-dev \
+    git \
+    curl \
+    vim \
+    postgresql-client \
+    netcat-openbsd \
+    iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements
+COPY requirements.txt requirements_development.txt ./
+
+# Install Python dependencies (including dev tools)
+RUN pip install --upgrade pip setuptools wheel && \
+    pip install -r requirements_development.txt && \
+    pip install \
+    ipython \
+    ipdb \
+    django-debug-toolbar \
+    django-extensions \
+    werkzeug \
+    && pip cache purge
+
+# Copy application code (will be overridden by volume mount)
+COPY . .
+
+# Create necessary directories
+RUN mkdir -p /app/staticfiles /app/media /app/logs /app/chroma_db
+
+# Copy entrypoint scripts
+COPY entrypoint.sh /app/entrypoint.sh
+COPY entrypoint_celery.sh /app/entrypoint_celery.sh
+RUN chmod +x /app/entrypoint.sh /app/entrypoint_celery.sh
+
+# Expose ports
+EXPOSE 8000
+
+# Set entrypoint
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+# Default command
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]

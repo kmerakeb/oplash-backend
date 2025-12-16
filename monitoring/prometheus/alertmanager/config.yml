@@ -1,0 +1,117 @@
+# ============================================================
+# monitoring/alertmanager/config.yml - PRODUCTION VERSION
+# ============================================================
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: '${SMTP_HOST}:${SMTP_PORT}'
+  smtp_from: '${ALERT_EMAIL_FROM}'
+  smtp_auth_username: '${SMTP_USERNAME}'
+  smtp_auth_password: '${SMTP_PASSWORD}'
+  smtp_require_tls: true
+
+# Templates
+templates:
+  - '/etc/alertmanager/templates/*.tmpl'
+
+# Route configuration
+route:
+  group_by: ['alertname', 'cluster', 'service']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 12h
+  receiver: 'default'
+  
+  routes:
+    # Critical alerts - immediate notification
+    - match:
+        severity: critical
+      receiver: 'critical-alerts'
+      group_wait: 0s
+      repeat_interval: 5m
+    
+    # High priority - quick notification
+    - match:
+        severity: high
+      receiver: 'high-priority'
+      group_wait: 30s
+      repeat_interval: 1h
+    
+    # Database alerts
+    - match:
+        service: database
+      receiver: 'database-team'
+      group_wait: 30s
+    
+    # Application errors
+    - match:
+        service: django
+      receiver: 'backend-team'
+    
+    # Infrastructure alerts
+    - match:
+        service: infrastructure
+      receiver: 'devops-team'
+
+# Receivers
+receivers:
+  - name: 'default'
+    email_configs:
+      - to: '${DEFAULT_ALERT_EMAIL}'
+        headers:
+          Subject: '[LMS] {{ .GroupLabels.alertname }}'
+  
+  - name: 'critical-alerts'
+    email_configs:
+      - to: '${CRITICAL_ALERT_EMAIL}'
+        headers:
+          Subject: '[CRITICAL] {{ .GroupLabels.alertname }}'
+        html: '{{ template "email.html" . }}'
+    slack_configs:
+      - api_url: '${SLACK_WEBHOOK_URL}'
+        channel: '#critical-alerts'
+        title: 'Critical Alert: {{ .GroupLabels.alertname }}'
+        text: '{{ range .Alerts }}{{ .Annotations.description }}{{ end }}'
+        color: 'danger'
+    pagerduty_configs:
+      - service_key: '${PAGERDUTY_SERVICE_KEY}'
+  
+  - name: 'high-priority'
+    email_configs:
+      - to: '${HIGH_PRIORITY_EMAIL}'
+    slack_configs:
+      - api_url: '${SLACK_WEBHOOK_URL}'
+        channel: '#alerts'
+        color: 'warning'
+  
+  - name: 'database-team'
+    email_configs:
+      - to: '${DBA_EMAIL}'
+        headers:
+          Subject: '[Database] {{ .GroupLabels.alertname }}'
+  
+  - name: 'backend-team'
+    email_configs:
+      - to: '${BACKEND_TEAM_EMAIL}'
+    slack_configs:
+      - api_url: '${SLACK_WEBHOOK_URL}'
+        channel: '#backend-alerts'
+  
+  - name: 'devops-team'
+    email_configs:
+      - to: '${DEVOPS_EMAIL}'
+
+# Inhibit rules
+inhibit_rules:
+  # Inhibit warning if critical is firing
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'cluster']
+  
+  # Inhibit app alerts if instance is down
+  - source_match:
+      alertname: 'InstanceDown'
+    target_match_re:
+      alertname: '^(HighErrorRate|SlowResponse).*'
+    equal: ['instance']

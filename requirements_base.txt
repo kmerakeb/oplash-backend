@@ -1,0 +1,48 @@
+# requirements/base.txt
+# ======================
+# Core dependencies required for all environments
+
+# Django Core
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.0
+django-filter==23.3
+
+# Database
+psycopg2-binary==2.9.9
+dj-database-url==2.1.0  # ← This is the package for parsing DATABASE_URL
+
+# Authentication
+django-allauth==0.57.0
+dj-rest-auth==5.0.2
+djangorestframework-simplejwt==5.3.0
+PyJWT==2.8.0
+
+# API Documentation
+drf-spectacular==0.27.0
+
+# File Handling
+Pillow==10.1.0
+django-ckeditor==6.7.0
+
+# Utilities
+python-decouple==3.8
+python-dotenv==1.0.0
+django-multiselectfield==0.1.12
+django-taggit==5.0.1
+pytz==2023.3
+python-dateutil==2.8.2
+
+# Cache
+django-redis==5.4.0
+redis==5.0.1
+
+# Task Queue
+celery==5.3.4
+django-celery-beat==2.5.0
+django-celery-results==2.5.1
+
+# WebSockets
+channels==4.0.0
+channels-redis==4.1.0
+daphne==4.0.0

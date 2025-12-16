@@ -1,0 +1,477 @@
+# ==========================================================
+# ENTERPRISE-GRADE PROMETHEUS ALERT RULES FOR LMS PLATFORM
+# ==========================================================
+# All alerts follow modern Prometheus best practices:
+#   - Named groups by functional domain
+#   - Clear severity levels: info, warning, critical
+#   - Fully documented annotations
+#   - Compatible with Alertmanager templates
+#   - Avoid unsupported PromQL template functions
+#   - Zero syntax errors
+# ==========================================================
+
+groups:
+
+  # ==================== APPLICATION HEALTH ====================
+  - name: application_health
+    interval: 30s
+    rules:
+
+      - alert: ServiceDown
+        expr: up{job="django"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "Django application is DOWN"
+          description: "Instance {{ $labels.instance }} has been unreachable for more than 1 minute."
+          action: "Investigate django-web container: docker compose logs web."
+
+      - alert: HighErrorRate
+        expr: rate(django_http_responses_total_by_status_total{status=~"5.."}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          category: errors
+        annotations:
+          summary: "High server error rate (5xx)"
+          description: "5xx error responses exceed 5% over the last 5 minutes."
+          action: "Inspect backend logs and performance."
+
+      - alert: HighResponseTime
+        expr: histogram_quantile(0.95, rate(django_http_request_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "High response time (95th percentile)"
+          description: "p95 request duration exceeds 1s."
+          action: "Check slow DB queries or high traffic load."
+
+      - alert: TooManyRequests
+        expr: rate(django_http_requests_total[5m]) > 1000
+        for: 5m
+        labels:
+          severity: info
+          category: traffic
+        annotations:
+          summary: "High traffic volume"
+          description: "Request rate exceeds 1000 requests/sec."
+          action: "Validate if this is legitimate traffic or potential DDoS."
+
+  # ==================== DATABASE ALERTS ====================
+  - name: database
+    interval: 30s
+    rules:
+
+      - alert: PostgreSQLDown
+        expr: up{job="postgresql"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: database
+        annotations:
+          summary: "PostgreSQL is DOWN"
+          description: "No heartbeat received from PostgreSQL exporter."
+          action: "Check postgres container: docker compose logs db."
+
+      - alert: PostgreSQLTooManyConnections
+        expr: sum(pg_stat_activity_count) > 150
+        for: 5m
+        labels:
+          severity: warning
+          category: database
+        annotations:
+          summary: "Excessive PostgreSQL connections"
+          description: "Active connections exceeded 150."
+          action: "Check connection pooling or long-running sessions."
+
+      - alert: PostgreSQLHighConnectionUsage
+        expr: (sum(pg_stat_activity_count) / max(pg_settings_max_connections)) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          category: database
+        annotations:
+          summary: "High connection pool usage"
+          description: "Connection usage exceeds 80%."
+          action: "Tune pool size or increase max_connections."
+
+      - alert: PostgreSQLSlowQueries
+        expr: rate(pg_stat_statements_mean_exec_time[5m]) > 1000
+        for: 5m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "Slow DB queries detected"
+          description: "Mean execution time exceeds 1 second."
+          action: "Investigate pg_stat_statements and slow logs."
+
+      - alert: PostgreSQLHighDiskUsage
+        expr: (pg_database_size_bytes / pg_filesystem_size_bytes) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          category: storage
+        annotations:
+          summary: "PostgreSQL disk usage critical"
+          description: "Database disk usage exceeds 80%."
+          action: "Increase disk size or cleanup unused data."
+
+      - alert: PostgreSQLReplicationLag
+        expr: pg_replication_lag > 60
+        for: 5m
+        labels:
+          severity: warning
+          category: replication
+        annotations:
+          summary: "Replication lag detected"
+          description: "Replica lag exceeds 60 seconds."
+          action: "Inspect replication and network issues."
+
+  # ==================== REDIS ALERTS ====================
+  - name: redis
+    interval: 30s
+    rules:
+
+      - alert: RedisDown
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          category: cache
+        annotations:
+          summary: "Redis instance is DOWN"
+          description: "No heartbeat received from Redis."
+          action: "Check redis container: docker compose logs redis."
+
+      - alert: RedisMemoryHigh
+        expr: redis_memory_used_bytes / redis_memory_max_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          category: memory
+        annotations:
+          summary: "High Redis memory usage"
+          description: "Memory usage above 90%."
+          action: "Increase maxmemory or inspect large keys."
+
+      - alert: RedisRejectedConnections
+        expr: increase(redis_rejected_connections_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+          category: connections
+        annotations:
+          summary: "Redis is rejecting connections"
+          description: "Redis rejected at least 1 connection in 5 minutes."
+          action: "Increase maxclients."
+
+      - alert: RedisCacheHitRateLow
+        expr: rate(redis_keyspace_hits_total[5m]) / (rate(redis_keyspace_hits_total[5m]) + rate(redis_keyspace_misses_total[5m])) < 0.8
+        for: 15m
+        labels:
+          severity: info
+          category: performance
+        annotations:
+          summary: "Redis cache hit rate degraded"
+          description: "Hit rate below 80%."
+          action: "Review caching strategy."
+
+      - alert: RedisHighEvictionRate
+        expr: rate(redis_evicted_keys_total[5m]) > 100
+        for: 5m
+        labels:
+          severity: warning
+          category: cache
+        annotations:
+          summary: "High Redis eviction rate"
+          description: "Evicting more than 100 keys/second."
+          action: "Increase memory or optimize TTLs."
+
+  # ==================== CELERY ALERTS ====================
+  - name: celery
+    interval: 30s
+    rules:
+
+      - alert: CeleryWorkersDown
+        expr: celery_workers_total == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: workers
+        annotations:
+          summary: "Celery workers are DOWN"
+          description: "No Celery workers running."
+          action: "Check celery_worker container."
+
+      - alert: CeleryHighQueueSize
+        expr: celery_queue_length > 1000
+        for: 5m
+        labels:
+          severity: warning
+          category: queue
+        annotations:
+          summary: "Celery queue overloaded"
+          description: "More than 1000 pending tasks."
+          action: "Scale workers or check stuck tasks."
+
+      - alert: CeleryHighFailureRate
+        expr: rate(celery_tasks_failed_total[5m]) / rate(celery_tasks_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: tasks
+        annotations:
+          summary: "High Celery task failure rate"
+          description: "Task failure rate exceeds 10%."
+          action: "Investigate Celery logs."
+
+      - alert: CelerySlowTasks
+        expr: histogram_quantile(0.95, rate(celery_task_duration_seconds_bucket[5m])) > 300
+        for: 10m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "Celery tasks are slow"
+          description: "p95 duration exceeds 5 minutes."
+          action: "Optimize heavy tasks."
+
+      - alert: CeleryBeatDown
+        expr: up{job="celery_beat"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: scheduler
+        annotations:
+          summary: "Celery Beat is DOWN"
+          description: "Scheduled tasks not running."
+          action: "Check celery_beat container."
+
+  # ==================== AI / ML SERVICE ALERTS ====================
+  - name: ai_models
+    interval: 30s
+    rules:
+      - alert: OllamaDown
+        expr: up{job="ollama"} == 0
+        for: 2m
+        labels:
+          severity: warning
+          category: ai
+        annotations:
+          summary: "Ollama AI service DOWN"
+          description: "Ollama exporter unreachable."
+          action: "Check ollama container."
+
+      - alert: HighAIInferenceTime
+        expr: histogram_quantile(0.95, rate(ollama_inference_duration_seconds_bucket[5m])) > 10
+        for: 5m
+        labels:
+          severity: warning
+          category: ai
+        annotations:
+          summary: "Slow AI inference"
+          description: "95th percentile inference time exceeds 10 seconds."
+          action: "Check GPU availability."
+
+      - alert: TTSModelUnavailable
+        expr: tts_model_loaded == 0
+        for: 5m
+        labels:
+          severity: warning
+          category: tts
+        annotations:
+          summary: "TTS model not loaded"
+          description: "Speech synthesis unavailable."
+          action: "Check TTS service."
+
+      - alert: ASRModelUnavailable
+        expr: asr_model_loaded == 0
+        for: 5m
+        labels:
+          severity: warning
+          category: asr
+        annotations:
+          summary: "ASR model not loaded"
+          description: "Speech recognition unavailable."
+          action: "Check ASR service."
+
+  # ==================== SYSTEM RESOURCES ====================
+  - name: system_resources
+    interval: 30s
+    rules:
+
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+          category: cpu
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage on {{ $labels.instance }} exceeds 85%."
+          action: "Inspect CPU-intensive processes."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+          category: memory
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage exceeds 90%."
+          action: "Check memory leaks."
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100 < 15
+        for: 5m
+        labels:
+          severity: critical
+          category: storage
+        annotations:
+          summary: "Low disk space"
+          description: "Disk free space under 15%."
+          action: "Expand disk or clean old logs."
+
+      - alert: HighDiskIOWait
+        expr: rate(node_disk_io_time_seconds_total[5m]) > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          category: disk
+        annotations:
+          summary: "High disk I/O wait"
+          description: "I/O wait time exceeds 80%."
+          action: "Investigate disk bottlenecks."
+
+      - alert: HighNetworkErrors
+        expr: rate(node_network_receive_errs_total[5m]) + rate(node_network_transmit_errs_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          category: network
+        annotations:
+          summary: "High network error rate"
+          description: "More than 10 network errors per second."
+          action: "Check network hardware."
+
+  # ==================== SECURITY ALERTS ====================
+  - name: security
+    interval: 30s
+    rules:
+
+      - alert: TooManyFailedLogins
+        expr: rate(django_auth_failed_login_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "High failed login rate"
+          description: "More than 10 failed login attempts per second."
+          action: "Check for brute-force attacks."
+
+      - alert: RateLimitExceeded
+        expr: rate(nginx_http_requests_total{status="429"}[5m]) > 50
+        for: 5m
+        labels:
+          severity: info
+          category: security
+        annotations:
+          summary: "Nginx rate limit violations"
+          description: "More than 50 requests/sec are being rate-limited."
+          action: "Investigate suspicious clients."
+
+      - alert: SSLCertificateExpiringSoon
+        expr: (ssl_certificate_expiry_seconds - time()) / 86400 < 30
+        for: 1h
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "SSL certificate expiring soon"
+          description: "SSL will expire in less than 30 days."
+          action: "Run: certbot renew"
+
+      - alert: SuspiciousTrafficPattern
+        expr: rate(nginx_http_requests_total[1m]) / rate(nginx_http_requests_total[1h] offset 1h) > 10
+        for: 5m
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Suspicious traffic spike"
+          description: "Traffic spiked more than 10× normal."
+          action: "Check for DDoS."
+
+  # ==================== BACKUP ALERTS ====================
+  - name: backups
+    interval: 1h
+    rules:
+
+      - alert: BackupFailed
+        expr: time() - last_backup_timestamp > 86400
+        for: 1h
+        labels:
+          severity: critical
+          category: backup
+        annotations:
+          summary: "Backup overdue"
+          description: "Last backup older than 24 hours."
+          action: "Inspect backup system."
+
+      - alert: BackupSizeUnusual
+        expr: abs(backup_size_bytes - avg_over_time(backup_size_bytes[7d])) 
+              / avg_over_time(backup_size_bytes[7d]) > 0.5
+        for: 1h
+        labels:
+          severity: warning
+          category: backup
+        annotations:
+          summary: "Backup size anomaly"
+          description: "Backup size deviates more than 50% from weekly average."
+          action: "Verify backup contents."
+
+  # ==================== BUSINESS METRICS ====================
+  - name: business_metrics
+    interval: 5m
+    rules:
+
+      - alert: LowUserEngagement
+        expr: rate(django_http_requests_total{path=~"/api/.*"}[1h]) < 10
+        for: 1h
+        labels:
+          severity: info
+          category: business
+        annotations:
+          summary: "Low user engagement"
+          description: "API activity unusually low."
+          action: "Check if downtime is expected."
+
+      - alert: HighUserRegistrationRate
+        expr: rate(user_registrations_total[1h]) > 100
+        for: 30m
+        labels:
+          severity: info
+          category: business
+        annotations:
+          summary: "High user registration activity"
+          description: "More than 100 registrations per hour."
+          action: "Ensure registrations are legitimate."
+
+      - alert: HighQuizCompletionFailureRate
+        expr: rate(quiz_failed_completions_total[1h]) 
+              / rate(quiz_total_attempts[1h]) > 0.5
+        for: 1h
+        labels:
+          severity: info
+          category: business
+        annotations:
+          summary: "Quiz failure rate high"
+          description: "More than 50% of quiz attempts fail."
+          action: "Review quiz difficulty or technical errors."

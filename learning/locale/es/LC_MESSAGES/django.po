@@ -1,0 +1,243 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-07 18:53-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
+"1 : 2;\n"
+#: learning/models.py:14
+msgid "Name"
+msgstr ""
+
+#: learning/models.py:15
+msgid "Description"
+msgstr ""
+
+#: learning/models.py:17 learning/models.py:61 learning/models.py:199
+msgid "Image"
+msgstr ""
+
+#: learning/models.py:27
+msgid "Topic"
+msgstr ""
+
+#: learning/models.py:28
+msgid "Topics"
+msgstr ""
+
+#: learning/models.py:40
+msgid "Basic Word/Sentence"
+msgstr ""
+
+#: learning/models.py:41
+msgid "Image-Based"
+msgstr ""
+
+#: learning/models.py:42
+msgid "User Input"
+msgstr ""
+
+#: learning/models.py:43
+msgid "Animation-Based"
+msgstr ""
+
+#: learning/models.py:44
+msgid "Dialog-Based"
+msgstr ""
+
+#: learning/models.py:45
+msgid "Drag & Drop"
+msgstr ""
+
+#: learning/models.py:46
+msgid "Typing & TTS"
+msgstr ""
+
+#: learning/models.py:47
+msgid "Voice Recording"
+msgstr ""
+
+#: learning/models.py:51
+msgid "Content Type"
+msgstr ""
+
+#: learning/models.py:52
+msgid "Tifinagh Text"
+msgstr ""
+
+#: learning/models.py:53
+msgid "Kabyle Text"
+msgstr ""
+
+#: learning/models.py:56
+msgid "IPA Pronunciation"
+msgstr ""
+
+#: learning/models.py:57
+msgid "Expected Input (Tifinagh)"
+msgstr ""
+
+#: learning/models.py:58
+msgid "Expected Input (Kabyle)"
+msgstr ""
+
+#: learning/models.py:59
+msgid "English Translation"
+msgstr ""
+
+#: learning/models.py:60
+msgid "Audio File"
+msgstr ""
+
+#: learning/models.py:62
+msgid "Animation URL"
+msgstr ""
+
+#: learning/models.py:63
+msgid "Expected User Input"
+msgstr ""
+
+#: learning/models.py:64
+msgid "TTS Generated"
+msgstr ""
+
+#: learning/models.py:65
+msgid "Hint"
+msgstr ""
+
+#: learning/models.py:66
+msgid "Is Active"
+msgstr ""
+
+#: learning/models.py:69
+msgid "Learning Item"
+msgstr ""
+
+#: learning/models.py:70
+msgid "Learning Items"
+msgstr ""
+
+#: learning/models.py:184
+msgid "Topic Learning Item"
+msgstr ""
+
+#: learning/models.py:185
+msgid "Topic Learning Items"
+msgstr ""
+
+#: learning/models.py:193
+msgid "Speaker"
+msgstr ""
+
+#: learning/models.py:198
+msgid "Text"
+msgstr ""
+
+#: learning/models.py:200 learning/models.py:222
+msgid "Audio"
+msgstr ""
+
+#: learning/models.py:201 learning/models.py:221
+msgid "Order"
+msgstr ""
+
+#: learning/models.py:204 learning/models.py:205
+msgid "Dialog Media"
+msgstr ""
+
+#: learning/models.py:218
+msgid "Content"
+msgstr ""
+
+#: learning/models.py:219
+msgid "Match Key"
+msgstr ""
+
+#: learning/models.py:220 learning/models.py:244
+msgid "Is Correct"
+msgstr ""
+
+#: learning/models.py:232 learning/models.py:263
+msgid "Dialect"
+msgstr ""
+
+#: learning/models.py:233
+msgid "Suggestion"
+msgstr ""
+
+#: learning/models.py:234 learning/models.py:265
+msgid "Explanation"
+msgstr ""
+
+#: learning/models.py:242
+msgid "Uploaded Audio"
+msgstr ""
+
+#: learning/models.py:243
+msgid "Recognized Text"
+msgstr ""
+
+#: learning/models.py:245
+msgid "Timestamp"
+msgstr ""
+
+#: learning/models.py:253
+msgid "Recorded Audio"
+msgstr ""
+
+#: learning/models.py:254
+msgid "Score"
+msgstr ""
+
+#: learning/models.py:255
+msgid "Submitted At"
+msgstr ""
+
+#: learning/models.py:264
+msgid "Alternative Word"
+msgstr ""
+
+#: learning/models.py:274
+msgid "Is Completed"
+msgstr ""
+
+#: learning/models.py:275
+msgid "Progress"
+msgstr ""
+
+#: learning/models.py:276
+msgid "Updated At"
+msgstr ""
+
+#: learning/models.py:277
+msgid "Completed At"
+msgstr ""
+
+#: learning/models.py:280 learning/models.py:281
+msgid "Learning Progress"
+msgstr ""
+
+#: learning/models.py:317
+msgid "Created At"
+msgstr ""
+
+#: learning/models.py:320
+msgid "Favorite"
+msgstr ""
+
+#: learning/models.py:321
+msgid "Favorites"
+msgstr ""

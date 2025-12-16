@@ -1,0 +1,150 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-03 23:35+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+#: quiz_core/models.py:13 quiz_core/models.py:24 quiz_core/models.py:35
+msgid "Name"
+msgstr ""
+
+#: quiz_core/models.py:16
+msgid "Tag"
+msgstr ""
+
+#: quiz_core/models.py:17 quiz_core/models.py:56
+msgid "Tags"
+msgstr ""
+
+#: quiz_core/models.py:27 quiz_core/models.py:54
+msgid "Category"
+msgstr ""
+
+#: quiz_core/models.py:28
+msgid "Categories"
+msgstr ""
+
+#: quiz_core/models.py:42 quiz_core/models.py:55
+msgid "Subcategory"
+msgstr ""
+
+#: quiz_core/models.py:43
+msgid "Subcategories"
+msgstr ""
+
+#: quiz_core/models.py:50
+msgid "Question Text"
+msgstr ""
+
+#: quiz_core/models.py:51
+msgid "Type"
+msgstr ""
+
+#: quiz_core/models.py:52
+msgid "Explanation"
+msgstr ""
+
+#: quiz_core/models.py:53 quiz_core/models.py:76
+msgid "Image"
+msgstr ""
+
+#: quiz_core/models.py:57
+msgid "Created At"
+msgstr ""
+
+#: quiz_core/models.py:60 quiz_core/models.py:74
+msgid "Question"
+msgstr ""
+
+#: quiz_core/models.py:61
+msgid "Questions"
+msgstr ""
+
+#: quiz_core/models.py:75
+msgid "Choice Text"
+msgstr ""
+
+#: quiz_core/models.py:77
+msgid "Is Correct"
+msgstr ""
+
+#: quiz_core/models.py:78
+msgid "Order"
+msgstr ""
+
+#: quiz_core/models.py:81
+msgid "Choice"
+msgstr ""
+
+#: quiz_core/models.py:82
+msgid "Choices"
+msgstr ""
+
+#: quiz_core/models.py:91
+msgid "Multiple Choice Question"
+msgstr ""
+
+#: quiz_core/models.py:92
+msgid "Multiple Choice Questions"
+msgstr ""
+
+#: quiz_core/models.py:98
+msgid "True/False Question"
+msgstr ""
+
+#: quiz_core/models.py:99
+msgid "True/False Questions"
+msgstr ""
+
+#: quiz_core/models.py:105
+msgid "Essay Question"
+msgstr ""
+
+#: quiz_core/models.py:106
+msgid "Essay Questions"
+msgstr ""
+
+#: quiz_core/models.py:111
+msgid "Image Selection Question"
+msgstr ""
+
+#: quiz_core/models.py:112
+msgid "Image Selection Questions"
+msgstr ""
+
+#: quiz_core/models.py:116
+msgid "Ordering Question"
+msgstr ""
+
+#: quiz_core/models.py:117
+msgid "Ordering Questions"
+msgstr ""
+
+#: quiz_core/models.py:122
+msgid "Image Select with Labels Question"
+msgstr ""
+
+#: quiz_core/models.py:123
+msgid "Image Select with Labels Questions"
+msgstr ""
+
+#: quiz_core/models.py:128
+msgid "Matching Question"
+msgstr ""
+
+#: quiz_core/models.py:129
+msgid "Matching Questions"
+msgstr ""
